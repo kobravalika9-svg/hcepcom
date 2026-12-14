@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CEPCOM • ახალგაზრდული შესაძლებლობების AI პლატფორმა</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Georgian"', 'sans-serif'],
+          },
+          colors: {
+            brandPink: {
+              50: '#FFF0F6',
+              100: '#FFE0ED',
+              200: '#FFC2DC',
+              400: '#FF66A6',
+              500: '#FF3B8D',
+              600: '#E01E70',
+            },
+            brandBlue: {
+              50: '#F0F8FF',
+              100: '#DFF0FF',
+              200: '#B8E0FF',
+              400: '#38B2FF',
+              500: '#0095FF',
+              600: '#0077D6',
+              700: '#005CA8',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 35px -8px rgba(15, 23, 42, 0.06)',
+            'playful-blue': '0 6px 0 0 #B8E0FF',
+            'playful-pink': '0 6px 0 0 #FFC2DC',
+            'pink-glow': '0 10px 25px -5px rgba(255, 59, 141, 0.28)',
+            'blue-glow': '0 10px 25px -5px rgba(0, 149, 255, 0.28)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans Georgian', sans-serif;
+      background-color: #FFFFFF;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8FAFC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      50% { transform: scale(1.08); opacity: 0.4; }
+      100% { transform: scale(0.95); opacity: 0.85; }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(4deg); }
+    }
+
+    @keyframes sweepOut {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.9) translateY(-12px); }
+    }
+
+    .ai-pulse {
+      animation: pulseRing 2.2s infinite ease-in-out;
+    }
+
+    .float-shape {
+      animation: floatSlow 4.5s infinite ease-in-out;
+    }
+
+    .card-sweeping {
+      animation: sweepOut 0.45s forwards ease-in;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printablePortfolio, #printablePortfolio * {
+        visibility: visible;
+      }
+      #printablePortfolio {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brandPink-100 selection:text-brandPink-600">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== LANDING PAGE VIEW ==================== -->
+  <div id="landingView" class="min-h-screen flex flex-col bg-white">
+    <!-- Landing Navbar -->
+    <header class="sticky top-0 z-40 glass-nav border-b-2 border-brandBlue-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <!-- Brand Logo SVG -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-12 h-12 rounded-2xl bg-brandBlue-50 border-2 border-brandBlue-200 flex items-center justify-center p-1.5 group-hover:rotate-6 transition-transform">
+            <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M84 37C77 28 66 23 54 23C33.5 23 19 38.5 19 60C19 64.5 19.8 68.8 21.3 72.8" stroke="#FF3B8D" stroke-width="14" stroke-linecap="round"/>
+              <path d="M27 83C34.5 92.5 46 98 59 98C74.5 98 87.5 89.5 93 77" stroke="#0095FF" stroke-width="14" stroke-linecap="round"/>
+              <path d="M47 41L73 43V82" stroke="#0095FF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M46 41L61 45.5V78.5L46 84V41Z" fill="#FF3B8D"/>
+              <path d="M42 74C16 79 8 73 15 62" stroke="#FF3B8D" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M73 65C102 58 112 49 97 44" stroke="#0095FF" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="text-xl font-extrabold tracking-tight text-slate-900">CEPCOM</span>
+            <span class="block text-[11px] font-bold text-brandPink-500 -mt-1">ახალგაზრდული AI პორტალი</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-slate-600">
+          <a href="#about" class="hover:text-brandBlue-500 transition-colors">ჩვენ შესახებ</a>
+          <a href="#ai-agent" class="hover:text-brandPink-500 transition-colors">როგორ მუშაობს AI</a>
+          <a href="#pricing" class="hover:text-brandBlue-500 transition-colors">პაკეტები</a>
+        </nav>
+
+        <!-- Actions (Distinct Sky Blue & Vibrant Pink Buttons) -->
+        <div class="flex items-center gap-3">
+          <button onclick="enterPlatform()" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-sm font-extrabold text-brandBlue-600 bg-brandBlue-50 border-2 border-brandBlue-200 hover:bg-brandBlue-100 active:translate-y-0.5 transition-all">
+            <span>შესვლა</span>
+          </button>
+          <a href="https://tokotoko10210w.github.io/cnbdb/?fbclid=IwZXh0bgNhZW0CMTEAcGRvZgNzcnRjBmFwcF9pZA80Mzc2MjYzMTY5NzM3ODgAAR-hZqQ9D3CpO0eWoqRA7AkgaK8Dg9ZGdNd5_yWBPIyLevVtcOxz2iLNRRhkDw_aem_YNQbs21dKnoCW36p_9QBwA"
+             target="_blank"
+             rel="noopener noreferrer"
+             onclick="handleRegistrationClick()"
+             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-extrabold text-white bg-brandPink-500 shadow-playful-pink hover:bg-brandPink-600 active:translate-y-0.5 transition-all">
+            <span>რეგისტრაცია</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section with Playful Floating Shapes & Distinct Pink/Blue Cards -->
+    <section class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28 bg-white">
+      <!-- Playful geometric accents -->
+      <div class="hidden sm:block absolute top-14 left-10 w-8 h-8 rounded-xl bg-brandPink-100 border-2 border-brandPink-300 rotate-12 float-shape pointer-events-none"></div>
+      <div class="hidden sm:block absolute bottom-20 left-1/4 w-6 h-6 rounded-full bg-brandBlue-100 border-2 border-brandBlue-400 float-shape pointer-events-none"></div>
+      <div class="hidden sm:block absolute top-20 right-14 w-10 h-10 rounded-full bg-brandBlue-50 border-2 border-brandBlue-300 float-shape pointer-events-none"></div>
+      <div class="hidden sm:block absolute bottom-16 right-1/3 w-7 h-7 rounded-lg bg-brandPink-50 border-2 border-brandPink-400 -rotate-12 float-shape pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-brandBlue-50 border-2 border-brandBlue-200 text-xs sm:text-sm font-extrabold text-brandBlue-700 mb-6">
+              <span class="w-2.5 h-2.5 rounded-full bg-brandPink-500 animate-ping"></span>
+              <span>AI აგენტი 24/7 აახლებს შესაძლებლობებს და შლის ვადაგასულს!</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-slate-900 leading-[1.18] tracking-tight mb-6">
+              აღმოაჩინე <span class="text-brandBlue-500 underline decoration-brandBlue-200 decoration-4 underline-offset-8">შესაძლებლობები</span> და შექმენი <span class="text-brandPink-500 underline decoration-brandPink-200 decoration-4 underline-offset-8">მომავალი</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+              გაცვლითი პროგრამები, უნივერსიტეტების ღია კარის დღეები საქართველოში, მოხალისეობა, კონკურსები და პროექტები — AI აგენტი პოულობს მათ სოციალური ქსელებიდან, ავტომატურად შლის ვადაგასულ დედლაინებს და გეხმარება პორტფოლიოს აწყობაში.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <a href="https://tokotoko10210w.github.io/cnbdb/?fbclid=IwZXh0bgNhZW0CMTEAcGRvZgNzcnRjBmFwcF9pZA80Mzc2MjYzMTY5NzM3ODgAAR-hZqQ9D3CpO0eWoqRA7AkgaK8Dg9ZGdNd5_yWBPIyLevVtcOxz2iLNRRhkDw_aem_YNQbs21dKnoCW36p_9QBwA"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 onclick="handleRegistrationClick()"
+                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl text-base font-extrabold text-white bg-brandPink-500 shadow-playful-pink hover:bg-brandPink-600 transform hover:-translate-y-0.5 transition-all">
+                <span>დარეგისტრირდი და დაიწყე</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </a>
+
+              <button onclick="enterPlatform()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl text-base font-extrabold text-brandBlue-600 bg-brandBlue-50 border-2 border-brandBlue-200 shadow-playful-blue hover:bg-brandBlue-100 transform hover:-translate-y-0.5 transition-all">
+                <span>უკვე დავრეგისტრირდი • შესვლა</span>
+              </button>
+            </div>
+
+            <div class="mt-9 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs sm:text-sm font-bold">
+              <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brandBlue-50 text-brandBlue-700 border border-brandBlue-200">
+                <span>✓</span>
+                <span>0 ვადაგასული კონკურსი</span>
+              </div>
+              <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brandPink-50 text-brandPink-700 border border-brandPink-200">
+                <span>✓</span>
+                <span>50 სერტიფიკატის არქივი</span>
+              </div>
+              <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brandBlue-50 text-brandBlue-700 border border-brandBlue-200">
+                <span>✓</span>
+                <span>AI პორტფოლიოს ასისტენტი</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Playful Cards Showcase -->
+          <div class="lg:col-span-5">
+            <div class="relative mx-auto max-w-md space-y-4">
+              <!-- Card 1: Sky Blue Theme -->
+              <div class="bg-brandBlue-50 rounded-3xl border-2 border-brandBlue-200 shadow-playful-blue p-5 transform -rotate-1 hover:rotate-0 transition-transform">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-3 py-1 rounded-xl text-xs font-extrabold bg-brandBlue-500 text-white">გაცვლითი პროგრამა</span>
+                  <span class="text-xs font-extrabold text-brandBlue-700 bg-white px-2.5 py-1 rounded-lg border border-brandBlue-200">⏳ დარჩა 14 დღე</span>
+                </div>
+                <h3 class="text-base font-extrabold text-slate-900">Erasmus+ ახალგაზრდული გაცვლა ბერლინში</h3>
+                <p class="text-xs text-slate-600 mt-1">სრული დაფინანსება • AI-ის მიერ შემოწმებული დედლაინი</p>
+              </div>
+
+              <!-- Card 2: Vibrant Pink Theme -->
+              <div class="bg-brandPink-50 rounded-3xl border-2 border-brandPink-200 shadow-playful-pink p-5 transform rotate-1 hover:rotate-0 transition-transform">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-3 py-1 rounded-xl text-xs font-extrabold bg-brandPink-500 text-white">უნივერსიტეტები</span>
+                  <span class="text-xs font-extrabold text-brandPink-700 bg-white px-2.5 py-1 rounded-lg border border-brandPink-200">🔥 იწურება 8 დღეში</span>
+                </div>
+                <h3 class="text-base font-extrabold text-slate-900">თსუ-ის ღია კარის დღე აბიტურიენტებისთვის</h3>
+                <p class="text-xs text-slate-600 mt-1">კამპუსის ტური და ფაკულტეტების პრეზენტაცია</p>
+              </div>
+
+              <!-- Card 3: Crisp White Theme -->
+              <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-soft p-5 flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-brandBlue-500">AI პორტფოლიო & არქივი</span>
+                  <p class="text-sm font-extrabold text-slate-900 mt-0.5">ატვირთე 50 სერტიფიკატი და შექმენი CV</p>
+                </div>
+                <div class="w-11 h-11 rounded-2xl bg-brandPink-500 text-white font-extrabold flex items-center justify-center shadow-sm">
+                  AI ✨
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us & How AI Agent Works (Alternating Blue & Pink Cards) -->
+    <section id="about" class="py-16 bg-brandBlue-50/40 border-y-2 border-brandBlue-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span class="px-4 py-1.5 rounded-full bg-brandPink-100 text-brandPink-600 text-xs font-extrabold">ჩვენ შესახებ</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-4">რატომ შევქმენით „CEPCOM“?</h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            საქართველოში მცხოვრები ახალგაზრდები ხშირად კარგავენ საინტერესო პროექტებსა და გაცვლით პროგრამებს, რადგან ინფორმაცია გაფანტულია Instagram-ზე, Facebook-სა და სხვადასხვა საიტებზე. ჩვენ ყველაფერი ერთ ხალისიან და ჭკვიან სივრცეში გავაერთიანეთ.
+          </p>
+        </div>
+
+        <div id="ai-agent" class="grid md:grid-cols-3 gap-7">
+          <div class="bg-white p-7 rounded-3xl border-2 border-brandBlue-200 shadow-playful-blue">
+            <div class="w-12 h-12 rounded-2xl bg-brandBlue-500 text-white flex items-center justify-center mb-5 font-extrabold text-lg">
+              1
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">AI აგროვებს ინფორმაციას</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              ჩვენი AI აგენტი სკანირებს სოციალურ პლატფორმებსა და ოფიციალურ საიტებს, წერს მოკლე აღწერას, ურთავს ფოტოს და ორიგინალ ბმულს.
+            </p>
+          </div>
+
+          <div class="bg-white p-7 rounded-3xl border-2 border-brandPink-200 shadow-playful-pink">
+            <div class="w-12 h-12 rounded-2xl bg-brandPink-500 text-white flex items-center justify-center mb-5 font-extrabold text-lg">
+              2
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">ვადაგასულის ავტო-წაშლა</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              როგორც კი რეგისტრაციის დედლაინი ამოიწურება, AI ავტომატურად შლის ვადაგასულ პოსტს — შენ ხედავ მხოლოდ აქტიურ შესაძლებლობებს.
+            </p>
+          </div>
+
+          <div class="bg-white p-7 rounded-3xl border-2 border-brandBlue-200 shadow-playful-blue">
+            <div class="w-12 h-12 rounded-2xl bg-brandBlue-500 text-white flex items-center justify-center mb-5 font-extrabold text-lg">
+              3
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">არქივი და AI პორტფოლიო</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              ატვირთე 50-მდე სერტიფიკატისა და აქტივობის ფოტო არქივში და AI ასისტენტის დახმარებით შექმენი პროფესიული პორტფოლიო და CV.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free vs Premium Section (Distinct Sky Blue Card vs Vibrant Pink Card) -->
+    <section id="pricing" class="py-16 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="px-4 py-1.5 rounded-full bg-brandBlue-100 text-brandBlue-600 text-xs font-extrabold">პაკეტები</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3">აირჩიე შენზე მორგებული ვერსია</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Free Plan (Sky Blue) -->
+          <div class="p-8 rounded-3xl bg-brandBlue-50/40 border-2 border-brandBlue-200 shadow-playful-blue flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3.5 py-1 rounded-xl text-xs font-extrabold bg-brandBlue-500 text-white">უფასო ვერსია</span>
+                <span class="text-2xl font-extrabold text-slate-900">0 ₾ <span class="text-xs font-normal text-slate-500">/ თვე</span></span>
+              </div>
+              <h3 class="text-xl font-extrabold text-slate-900 mb-2">სტარტი ახალგაზრდებისთვის</h3>
+              <p class="text-sm text-slate-600 mb-6">ყველა ძირითადი ფუნქცია შესაძლებლობების საპოვნელად და პორტფოლიოს შესაქმნელად.</p>
+
+              <ul class="space-y-3 text-sm text-slate-700 mb-8 font-medium">
+                <li class="flex items-center gap-2.5"><span class="text-brandBlue-500 font-extrabold">✓</span> სრული წვდომა ყველა შესაძლებლობის ფიდზე</li>
+                <li class="flex items-center gap-2.5"><span class="text-brandBlue-500 font-extrabold">✓</span> AI საძიებო სისტემა და 12+ კატეგორიის ფილტრი</li>
+                <li class="flex items-center gap-2.5"><span class="text-brandBlue-500 font-extrabold">✓</span> პოსტების შენახვა ცალკე გვერდზე</li>
+                <li class="flex items-center gap-2.5"><span class="text-brandBlue-500 font-extrabold">✓</span> 50 ფოტომდე სერტიფიკატების არქივი</li>
+                <li class="flex items-center gap-2.5"><span class="text-brandBlue-500 font-extrabold">✓</span> AI პორტფოლიოსა და CV-ის გენერატორი</li>
+              </ul>
+            </div>
+
+            <a href="https://tokotoko10210w.github.io/cnbdb/?fbclid=IwZXh0bgNhZW0CMTEAcGRvZgNzcnRjBmFwcF9pZA80Mzc2MjYzMTY5NzM3ODgAAR-hZqQ9D3CpO0eWoqRA7AkgaK8Dg9ZGdNd5_yWBPIyLevVtcOxz2iLNRRhkDw_aem_YNQbs21dKnoCW36p_9QBwA"
+               target="_blank"
+               rel="noopener noreferrer"
+               onclick="handleRegistrationClick()"
+               class="w-full py-3.5 rounded-2xl text-center font-extrabold text-white bg-brandBlue-500 hover:bg-brandBlue-600 transition-all">
+              უფასო რეგისტრაცია
+            </a>
+          </div>
+
+          <!-- Premium Plan (Vibrant Pink) -->
+          <div class="p-8 rounded-3xl bg-brandPink-50/40 border-2 border-brandPink-300 shadow-playful-pink flex flex-col justify-between relative">
+            <span class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-xl text-xs font-extrabold text-white bg-brandPink-500">პოპულარული ★</span>
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3.5 py-1 rounded-xl text-xs font-extrabold bg-brandPink-100 text-brandPink-700">პრემიუმ ვერსია</span>
+                <span class="text-2xl font-extrabold text-slate-900">19 ₾ <span class="text-xs font-normal text-slate-500">/ თვე</span></span>
+              </div>
+              <h3 class="text-xl font-extrabold text-slate-900 mb-2">პროფესიული კარიერული პაკეტი</h3>
+              <p class="text-sm text-slate-600 mb-6">დამატებითი AI ინსტრუმენტები და პერსონალური მენტორობის ფუნქციები.</p>
+
+              <ul class="space-y-3 text-sm text-slate-700 mb-8 font-medium">
+                <li class="flex items-center gap-2.5"><span class="text-brandPink-500 font-extrabold">★</span> ყველაფერი უფასო პაკეტიდან</li>
+                <li class="flex items-center gap-2.5"><span class="text-brandPink-500 font-extrabold">★</span> AI სამოტივაციო წერილებისა და ესეების რედაქტორი</li>
+                <li class="flex items-center gap-2.5"><span class="text-brandPink-500 font-extrabold">★</span> პერსონალური შეტყობინებები ახალ პროგრამებზე</li>
+                <li class="flex items-center gap-2.5"><span class="text-brandPink-500 font-extrabold">★</span> ულიმიტო ფოტო-არქივი და PDF ბრენდირება</li>
+                <li class="flex items-center gap-2.5"><span class="text-brandPink-500 font-extrabold">★</span> AI გასაუბრების სიმულატორი</li>
+              </ul>
+            </div>
+
+            <a href="https://tokotoko10210w.github.io/cnbdb/?fbclid=IwZXh0bgNhZW0CMTEAcGRvZgNzcnRjBmFwcF9pZA80Mzc2MjYzMTY5NzM3ODgAAR-hZqQ9D3CpO0eWoqRA7AkgaK8Dg9ZGdNd5_yWBPIyLevVtcOxz2iLNRRhkDw_aem_YNQbs21dKnoCW36p_9QBwA"
+               target="_blank"
+               rel="noopener noreferrer"
+               onclick="handleRegistrationClick()"
+               class="w-full py-3.5 rounded-2xl text-center font-extrabold text-white bg-brandPink-500 hover:bg-brandPink-600 transition-all">
+              დაიწყე რეგისტრაციით
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-auto py-8 border-t-2 border-slate-100 bg-white text-center text-xs sm:text-sm text-slate-500">
+      <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2 font-extrabold text-slate-800">
+          <span class="w-3 h-3 rounded-full bg-brandPink-500"></span>
+          <span class="w-3 h-3 rounded-full bg-brandBlue-500"></span>
+          <span>CEPCOM</span> • ახალგაზრდული შესაძლებლობების პლატფორმა</span>
+        </div>
+        <p>© 2026 ყველა უფლება დაცულია • შექმნილია საქართველოს ახალგაზრდებისთვის</p>
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- ==================== MAIN LOGGED-IN PLATFORM VIEW (LEFT SIDEBAR + CONTENT) ==================== -->
+  <div id="platformView" class="hidden min-h-screen flex flex-col lg:flex-row bg-[#F8FBFF]">
+
+    <!-- Mobile Top Bar (Only visible on < lg screens) -->
+    <header class="lg:hidden sticky top-0 z-40 glass-nav border-b-2 border-brandBlue-100 px-4 py-3 flex items-center justify-between">
+      <button onclick="toggleMobileSidebar()" class="p-2.5 rounded-xl bg-brandBlue-50 text-brandBlue-600 border border-brandBlue-200 font-extrabold flex items-center gap-2 text-xs">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span>მენიუ & ფილტრები</span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <span class="text-base font-extrabold text-slate-900">CEPCOM</span>
+        <span class="w-2.5 h-2.5 rounded-full bg-brandPink-500"></span>
+      </div>
+
+      <button onclick="openPremiumModal()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold text-white bg-brandPink-500">
+        ★ პრემიუმი
+      </button>
+    </header>
+
+    <!-- Mobile Backdrop Overlay -->
+    <div id="mobileSidebarBackdrop" onclick="toggleMobileSidebar()" class="hidden fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-xs lg:hidden"></div>
+
+    <!-- ==================== PERSISTENT LEFT SIDEBAR (ასარჩევი მარცხნივ) ==================== -->
+    <aside id="leftSidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 shrink-0 bg-white border-r-2 border-brandBlue-100 flex flex-col justify-between overflow-y-auto transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+      <div class="p-5">
+        <!-- Brand Header inside Left Sidebar -->
+        <div class="flex items-center justify-between pb-5 mb-5 border-b-2 border-slate-100">
+          <button onclick="switchTab('feed')" class="flex items-center gap-3 text-left group">
+            <div class="w-11 h-11 rounded-2xl bg-brandBlue-50 border-2 border-brandBlue-200 p-1.5 flex items-center justify-center group-hover:rotate-6 transition-transform">
+              <svg viewBox="0 0 120 120" class="w-full h-full" fill="none">
+                <path d="M84 37C77 28 66 23 54 23C33.5 23 19 38.5 19 60C19 64.5 19.8 68.8 21.3 72.8" stroke="#FF3B8D" stroke-width="14" stroke-linecap="round"/>
+                <path d="M27 83C34.5 92.5 46 98 59 98C74.5 98 87.5 89.5 93 77" stroke="#0095FF" stroke-width="14" stroke-linecap="round"/>
+                <path d="M47 41L73 43V82" stroke="#0095FF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M46 41L61 45.5V78.5L46 84V41Z" fill="#FF3B8D"/>
+                <path d="M42 74C16 79 8 73 15 62" stroke="#FF3B8D" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M73 65C102 58 112 49 97 44" stroke="#0095FF" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-lg font-extrabold text-slate-900">CEPCOM</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Section 1: Main Pages Navigation (Blue & Pink Distinct Styling) -->
+        <div class="mb-6">
+          <p class="px-3 text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">გვერდები</p>
+          <nav class="space-y-1.5">
+            <button onclick="switchTab('feed')" id="nav-feed" class="nav-tab w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-extrabold bg-brandBlue-500 text-white shadow-sm transition-all">
+              <span class="flex items-center gap-2.5">
+                <span>🔍</span>
+                <span>აღმოაჩინე</span>
+              </span>
+              <span id="sidebarActiveCount" class="px-2 py-0.5 text-[11px] rounded-lg bg-white/20 text-white">0</span>
+            </button>
+
+            <button onclick="switchTab('saved')" id="nav-saved" class="nav-tab w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-700 hover:bg-brandPink-50 hover:text-brandPink-600 transition-all">
+              <span class="flex items-center gap-2.5">
+                <span>💖</span>
+                <span>შენახული პოსტები</span>
+              </span>
+              <span id="savedBadgeDesktop" class="px-2 py-0.5 text-xs rounded-lg bg-brandPink-100 text-brandPink-600 font-extrabold">0</span>
+            </button>
+
+            <button onclick="switchTab('archive')" id="nav-archive" class="nav-tab w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-700 hover:bg-brandBlue-50 hover:text-brandBlue-600 transition-all">
+              <span class="flex items-center gap-2.5">
+                <span>🗂️</span>
+                <span>არქივი (50 ფოტო)</span>
+              </span>
+              <span id="archiveSidebarBadge" class="px-2 py-0.5 text-[11px] rounded-lg bg-brandBlue-100 text-brandBlue-700 font-extrabold">0/50</span>
+            </button>
+
+            <button onclick="switchTab('portfolio')" id="nav-portfolio" class="nav-tab w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-700 hover:bg-brandPink-50 hover:text-brandPink-600 transition-all">
+              <span class="flex items-center gap-2.5">
+                <span>✨</span>
+                <span>AI პორტფოლიო & CV</span>
+              </span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Section 2: Category Filters on the Left Sidebar (ასარჩევი მარცხნივ) -->
+        <div class="pt-5 border-t-2 border-slate-100">
+          <div class="flex items-center justify-between px-3 mb-2.5">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-brandBlue-600">მიმართულებები</p>
+            <button onclick="clearSearchAndFilters()" class="text-[11px] font-bold text-brandPink-500 hover:underline">ყველა</button>
+          </div>
+          <div id="categoryFilterContainer" class="space-y-1">
+            <!-- Populated dynamically via JS as vertical left sidebar items -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Bottom Actions -->
+      <div class="p-4 border-t-2 border-slate-100 bg-brandPink-50/40 space-y-2">
+        <button onclick="openPremiumModal()" class="w-full py-2.5 px-3 rounded-2xl text-xs font-extrabold text-white bg-brandPink-500 hover:bg-brandPink-600 shadow-playful-pink transition-all flex items-center justify-center gap-1.5">
+          <span>★ პრემიუმ ვერსია</span>
+        </button>
+        <button onclick="exitToLanding()" class="w-full py-2 px-3 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-800 hover:bg-white transition-all flex items-center justify-center gap-1.5">
+          <span>← მთავარ გვერდზე გასვლა</span>
+        </button>
+      </div>
+    </aside>
+
+
+    <!-- ==================== MAIN RIGHT WORKSPACE CONTENT ==================== -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- ==================== TAB 1: DISCOVER FEED, AI SEARCH & EXPIRATION CONTROL ==================== -->
+      <main id="tab-feed" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <!-- AI Search & Expiration Control Header Box -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-brandBlue-200 shadow-playful-blue mb-6">
+          <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-5">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-brandBlue-50 text-brandBlue-600 text-xs font-extrabold mb-1.5">
+                🚀 AI შესაძლებლობების ნაკადი
+              </span>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">იპოვე შენი შემდეგი შესაძლებლობა</h1>
+            </div>
+
+            <!-- Expiration Auto-Cleanup Controls (ვადის გასვლის კონტროლი) -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="toggleShowExpiredDemo()" id="toggleExpiredBtn" class="px-3.5 py-2 rounded-2xl text-xs font-extrabold bg-brandPink-50 text-brandPink-600 border-2 border-brandPink-200 hover:bg-brandPink-100 transition-all">
+                👁️ ვადაგასულების ნახვა (<span id="expiredCountBadge">2</span>)
+              </button>
+
+              <button onclick="runAiExpirationCleanup()" class="px-4 py-2 rounded-2xl text-xs font-extrabold text-white bg-brandBlue-500 hover:bg-brandBlue-600 shadow-sm transition-all flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-white ai-pulse"></span>
+                <span>AI განახლება & ვადაგასულის წაშლა</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- AI Search Input -->
+          <div class="relative flex items-center">
+            <div class="absolute left-4 text-brandBlue-500">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <input type="text"
+                   id="aiSearchInput"
+                   oninput="handleSearchInput()"
+                   placeholder="ჰკითხე AI-ს... მაგ: გაცვლითი პროგრამა, ღია კარის დღე თსუ-ში, კოდირება, მოხალისეობა..."
+                   class="w-full pl-12 pr-28 py-4 rounded-2xl bg-brandBlue-50/40 border-2 border-brandBlue-200 focus:border-brandBlue-500 focus:bg-white text-sm sm:text-base text-slate-900 placeholder-slate-400 outline-none transition-all" />
+            <button onclick="runAiSmartSearch()" class="absolute right-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-brandPink-500 hover:bg-brandPink-600 shadow-sm transition-all">
+              AI ძიება ✨
+            </button>
+          </div>
+
+          <!-- AI Live Status / Search Insight Banner -->
+          <div id="aiStatusBanner" class="mt-3.5 px-4 py-2.5 rounded-2xl bg-brandPink-50/70 border border-brandPink-200 text-xs sm:text-sm text-slate-700 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-brandPink-500 shrink-0"></span>
+              <span id="aiStatusBannerText"><strong>AI აგენტი:</strong> ვადაგასული კონკურსები ავტომატურად იშლება. ქვემოთ ნაჩვენებია ყველა აქტიური შესაძლებლობა!</span>
+            </div>
+            <button onclick="clearSearchAndFilters()" class="text-xs font-extrabold text-brandBlue-600 hover:underline shrink-0">განულება</button>
+          </div>
+        </div>
+
+        <!-- Feed Header Info -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+          <p class="text-sm font-extrabold text-slate-800">
+            ნაჩვენებია <span id="feedCount" class="px-2 py-0.5 rounded-lg bg-brandBlue-100 text-brandBlue-700">0</span> შესაძლებლობა
+            <span id="activeFilterLabel" class="font-semibold text-slate-500 ml-1">(ყველა მიმართულება • ფილტრის გარეშე)</span>
+          </p>
+          <span class="text-xs font-bold text-brandPink-500">მარცხენა პანელიდან შეგიძლია აირჩიო სასურველი სფერო ←</span>
+        </div>
+
+        <!-- Instagram-Style Opportunities Grid -->
+        <div id="opportunitiesGrid" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
+          <!-- Cards rendered via JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyFeedState" class="hidden py-16 text-center bg-white rounded-3xl border-2 border-brandPink-100">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-brandPink-50 text-brandPink-500 flex items-center justify-center mb-4 text-2xl">🔍</div>
+          <h3 class="text-lg font-extrabold text-slate-900 mb-1">შესაბამისი შესაძლებლობა ვერ მოიძებნა</h3>
+          <p class="text-sm text-slate-500 mb-5">სცადე სხვა საძიებო სიტყვა ან დააბრუნე ყველა მიმართულება მარცხენა მენიუდან.</p>
+          <button onclick="clearSearchAndFilters()" class="px-6 py-2.5 rounded-2xl text-sm font-extrabold text-white bg-brandBlue-500 hover:bg-brandBlue-600">ყველას ჩვენება</button>
+        </div>
+      </main>
+
+
+      <!-- ==================== TAB 2: SAVED OPPORTUNITIES (VIBRANT PINK ACCENT) ==================== -->
+      <main id="tab-saved" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="bg-white rounded-3xl p-6 border-2 border-brandPink-200 shadow-playful-pink mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="px-3 py-1 rounded-xl bg-brandPink-50 text-brandPink-600 text-xs font-extrabold">💖 შენი რჩეულები</span>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5">შენახული შესაძლებლობები</h1>
+            <p class="text-xs sm:text-sm text-slate-500">აქ ინახება შენი შერჩეული პროექტები და კონკურსები, რომ დედლაინი არ გამოგრჩეს</p>
+          </div>
+          <button onclick="switchTab('feed')" class="px-5 py-2.5 rounded-2xl text-sm font-extrabold text-white bg-brandBlue-500 hover:bg-brandBlue-600 transition-all self-start">
+            + მეტის აღმოჩენა
+          </button>
+        </div>
+
+        <div id="savedGrid" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+
+        <div id="emptySavedState" class="hidden py-20 text-center bg-white rounded-3xl border-2 border-brandPink-100">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-brandPink-50 text-brandPink-500 flex items-center justify-center mb-4 text-2xl">💖</div>
+          <h3 class="text-lg font-extrabold text-slate-900 mb-1">შენახული პოსტები ჯერ არ გაქვს</h3>
+          <p class="text-sm text-slate-500 mb-6 max-w-md mx-auto">დაათვალიერე შესაძლებლობების ფიდი და დააჭირე „შენახვა“ ღილაკს, რათა სწრაფად დაუბრუნდე საინტერესო პროგრამებს.</p>
+          <button onclick="switchTab('feed')" class="px-6 py-3 rounded-2xl text-sm font-extrabold text-white bg-brandPink-500 shadow-playful-pink">აღმოაჩინე შესაძლებლობები</button>
+        </div>
+      </main>
+
+
+      <!-- ==================== TAB 3: ARCHIVE (UP TO 50 CERTIFICATES/PHOTOS - SKY BLUE ACCENT) ==================== -->
+      <main id="tab-archive" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-brandBlue-200 shadow-playful-blue mb-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-brandBlue-50 text-brandBlue-600 text-xs font-extrabold mb-2">
+                🗂️ პორტფოლიოს მტკიცებულებები
+              </div>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">სერტიფიკატებისა და მიღწევების არქივი</h1>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">ატვირთე 50-მდე ფოტო (სერტიფიკატები, დიპლომები, პროექტებისა და მოხალისეობის დამადასტურებელი ფოტოები)</p>
+            </div>
+
+            <!-- Progress Counter -->
+            <div class="bg-brandBlue-50/70 p-4 rounded-2xl border-2 border-brandBlue-200 min-w-[240px]">
+              <div class="flex items-center justify-between text-xs font-extrabold mb-1.5">
+                <span class="text-slate-700">ატვირთული ფოტოები</span>
+                <span class="text-brandBlue-600"><span id="archiveCountText">0</span> / 50</span>
+              </div>
+              <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-brandBlue-200">
+                <div id="archiveProgressBar" class="h-full bg-brandBlue-500 rounded-full transition-all duration-300" style="width: 4%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upload Controls -->
+          <div class="mt-6 pt-6 border-t-2 border-slate-100 grid sm:grid-cols-12 gap-4 items-end">
+            <div class="sm:col-span-5">
+              <label class="block text-xs font-extrabold text-slate-700 mb-1.5">მიღწევის / სერტიფიკატის სათაური</label>
+              <input type="text" id="archiveTitleInput" placeholder="მაგ: Erasmus+ სერტიფიკატი ან ჰაკათონის I ადგილი" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 text-sm focus:border-brandBlue-500 focus:bg-white outline-none" />
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-xs font-extrabold text-slate-700 mb-1.5">კატეგორია</label>
+              <select id="archiveCategoryInput" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 text-sm focus:border-brandBlue-500 focus:bg-white outline-none">
+                <option value="სერტიფიკატი">სერტიფიკატი / დიპლომი</option>
+                <option value="პროექტის მტკიცებულება">პროექტის მტკიცებულება</option>
+                <option value="მოხალისეობა">მოხალისეობა</option>
+                <option value="კონკურსი / ოლიმპიადა">კონკურსი / ოლიმპიადა</option>
+                <option value="გაცვლითი პროგრამა">გაცვლითი პროგრამა</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3">
+              <label class="w-full cursor-pointer inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-extrabold text-white bg-brandPink-500 shadow-playful-pink hover:bg-brandPink-600 transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                <span>ფოტოს ატვირთვა</span>
+                <input type="file" id="archiveFileInput" accept="image/*" multiple onchange="handleArchiveUpload(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Archive Gallery Grid -->
+        <div id="archiveGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+      </main>
+
+
+      <!-- ==================== TAB 4: AI PORTFOLIO & CV ASSISTANT (VIBRANT PINK & SKY BLUE SECTIONS) ==================== -->
+      <main id="tab-portfolio" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <!-- Top Banner -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-brandPink-200 shadow-playful-pink mb-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-brandPink-50 text-brandPink-600 text-xs font-extrabold mb-2">
+                ✨ AI კარიერული მენტორი
+              </span>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">პროფესიული პორტფოლიოსა და CV-ის AI ასისტენტი</h1>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">უპასუხე საკვანძო კითხვებს და AI შეგიდგენს გამორჩეულ პორტფოლიოსა და CV-ის საერთაშორისო სტანდარტებით</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="fillSamplePortfolioData()" class="px-4 py-2.5 rounded-2xl text-xs font-extrabold text-brandBlue-600 bg-brandBlue-50 border border-brandBlue-200 hover:bg-brandBlue-100 transition-all">
+                მაგალითის შევსება
+              </button>
+              <button onclick="generateAiPortfolio()" id="generatePortfolioBtn" class="px-6 py-2.5 rounded-2xl text-sm font-extrabold text-white bg-brandPink-500 shadow-playful-pink hover:bg-brandPink-600 transition-all flex items-center gap-2">
+                <span>AI-ით გენერაცია</span>
+                <span>✨</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Best Practice Tips Strip -->
+          <div class="mt-6 pt-5 border-t-2 border-slate-100 grid sm:grid-cols-3 gap-4 text-xs">
+            <div class="p-3.5 rounded-2xl bg-brandPink-50 border border-brandPink-200">
+              <p class="font-extrabold text-brandPink-600 mb-1">1. ხარისხი და არა რაოდენობა</p>
+              <p class="text-slate-600">შეარჩიე 3-დან 10-მდე საუკეთესო ნამუშევარი, რომელიც ზუსტად შეესაბამება შენს მიზანს.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-brandBlue-50 border border-brandBlue-200">
+              <p class="font-extrabold text-brandBlue-600 mb-1">2. აჩვენე პროცესი და შედეგი</p>
+              <p class="text-slate-600">აღწერე პრობლემა, შენი როლი, გამოყენებული ინსტრუმენტები და გაზომვადი შედეგი.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-brandPink-50 border border-brandPink-200">
+              <p class="font-extrabold text-brandPink-600 mb-1">3. მტკიცებულებები არქივიდან</p>
+              <p class="text-slate-600">შენი ატვირთული სერტიფიკატები ავტომატურად აისახება პორტფოლიოს სანდოობის სექციაში.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <!-- Left Column: Guided Questions Form -->
+          <div class="lg:col-span-6 space-y-5">
+            <!-- Section 1: Short Intro / Bio (Pink Card) -->
+            <div class="bg-white p-6 rounded-3xl border-2 border-brandPink-200 shadow-soft">
+              <h2 class="text-base font-extrabold text-slate-900 mb-1 flex items-center gap-2">
+                <span class="w-7 h-7 rounded-xl bg-brandPink-500 text-white text-xs flex items-center justify-center">1</span>
+                მოკლე ბიო / შესავალი (Short Intro)
+              </h2>
+              <p class="text-xs text-slate-500 mb-4">ვინ ხარ, რა სპეციალიზაცია გაქვს და რა პრობლემების გადაჭრაში ეხმარები გუნდებს?</p>
+              <div class="space-y-3">
+                <input type="text" id="pfFullName" placeholder="სახელი და გვარი (მაგ: ანა ბერიძე)" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border-2 border-slate-200 text-sm focus:border-brandPink-500 focus:bg-white outline-none" />
+                <input type="text" id="pfRole" placeholder="მიმართულება / სპეციალიზაცია (მაგ: UI/UX დიზაინერი და ახალგაზრდა მკვლევარი)" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border-2 border-slate-200 text-sm focus:border-brandPink-500 focus:bg-white outline-none" />
+                <textarea id="pfBio" rows="3" placeholder="მოკლედ შენს შესახებ, მიზნებსა და მთავარ ღირებულებაზე..." class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border-2 border-slate-200 text-sm focus:border-brandPink-500 focus:bg-white outline-none"></textarea>
+              </div>
+            </div>
+
+            <!-- Section 2: Featured Work Samples & Mini Case Studies (Sky Blue Card) -->
+            <div class="bg-white p-6 rounded-3xl border-2 border-brandBlue-200 shadow-soft">
+              <h2 class="text-base font-extrabold text-slate-900 mb-1 flex items-center gap-2">
+                <span class="w-7 h-7 rounded-xl bg-brandBlue-500 text-white text-xs flex items-center justify-center">2</span>
+                გამორჩეული ნამუშევრები და მინი ქეის-სტადი
+              </h2>
+              <p class="text-xs text-slate-500 mb-4">აღწერე პრობლემა, შენი როლი და მიდგომა, ინსტრუმენტები და გაზომვადი შედეგი</p>
+              <div class="space-y-3">
+                <input type="text" id="pfProjectTitle" placeholder="პროექტის სათაური (მაგ: ეკო-რუკა თბილისის სკოლებისთვის)" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border-2 border-slate-200 text-sm focus:border-brandBlue-500 focus:bg-white outline-none" />
+                <textarea id="pfCaseProblem" rows="2" placeholder="რა პრობლემა არსებობდა და რა იყო შენი როლი?" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border-2 border-slate-200 text-sm focus:border-brandBlue-500 focus:bg-white outline-none"></textarea>
+                <textarea id="pfCaseOutcome" rows="2" placeholder="გამოყენებული ინსტრუმენტები და გაზომვადი შედეგები (მაგ: 450+ ჩართული მოსწავლე)" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border-2 border-slate-200 text-sm focus:border-brandBlue-500 focus:bg-white outline-none"></textarea>
+              </div>
+            </div>
+
+            <!-- Section 3: Skills, Tools & Contact (Pink Card) -->
+            <div class="bg-white p-6 rounded-3xl border-2 border-brandPink-200 shadow-soft">
+              <h2 class="text-base font-extrabold text-slate-900 mb-1 flex items-center gap-2">
+                <span class="w-7 h-7 rounded-xl bg-brandPink-500 text-white text-xs flex items-center justify-center">3</span>
+                უნარები, ინსტრუმენტები და კონტაქტი
+              </h2>
+              <p class="text-xs text-slate-500 mb-4">მიუთითე ტექნიკური/რბილი უნარები და საკონტაქტო ბმულები</p>
+              <div class="space-y-3">
+                <input type="text" id="pfSkills" placeholder="უნარები და ინსტრუმენტები (მაგ: Python, Figma, საჯარო გამოსვლები, პროექტების მართვა)" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border-2 border-slate-200 text-sm focus:border-brandPink-500 focus:bg-white outline-none" />
+                <input type="text" id="pfContact" placeholder="ელ-ფოსტა, LinkedIn ან პორტფოლიოს ბმული" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border-2 border-slate-200 text-sm focus:border-brandPink-500 focus:bg-white outline-none" />
+              </div>
+
+              <button onclick="generateAiPortfolio()" class="mt-5 w-full py-3.5 rounded-2xl text-sm font-extrabold text-white bg-brandPink-500 shadow-playful-pink hover:bg-brandPink-600 transition-all">
+                AI-ით პროფესიული პორტფოლიოს და CV-ის შექმნა ✨
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Live AI Generated Portfolio Preview -->
+          <div class="lg:col-span-6">
+            <div class="bg-white rounded-3xl border-2 border-brandBlue-200 shadow-playful-blue p-6 sm:p-8 sticky top-6" id="printablePortfolio">
+              <div class="flex items-center justify-between pb-4 mb-5 border-b-2 border-slate-100">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-brandPink-500"></span>
+                  <span class="w-3 h-3 rounded-full bg-brandBlue-500"></span>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">AI პორტფოლიო & CV პრევიუ</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="copyPortfolioText()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold text-brandBlue-600 bg-brandBlue-50 border border-brandBlue-200 hover:bg-brandBlue-100 transition-all">
+                    კოპირება
+                  </button>
+                  <button onclick="window.print()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold text-brandPink-600 bg-brandPink-50 border border-brandPink-200 hover:bg-brandPink-100 transition-all">
+                    PDF / ბეჭდვა
+                  </button>
+                </div>
+              </div>
+
+              <!-- AI Loading State -->
+              <div id="portfolioAiLoading" class="hidden py-16 text-center">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-brandPink-500 animate-spin mb-4"></div>
+                <p class="text-sm font-extrabold text-slate-800">AI ასისტენტი აანალიზებს შენს მონაცემებს...</p>
+                <p class="text-xs text-slate-500 mt-1">იქმნება ქეის-სტადი, უნარების ბლოკი და სერტიფიკატების რეზიუმე</p>
+              </div>
+
+              <!-- Generated Document Content -->
+              <div id="portfolioOutputContent" class="space-y-5 text-sm text-slate-700">
+                <div class="p-5 rounded-2xl bg-brandPink-50 border-2 border-brandPink-200">
+                  <h3 id="outName" class="text-xl font-extrabold text-slate-900">შენი სახელი და გვარი</h3>
+                  <p id="outRole" class="text-xs font-extrabold text-brandPink-600 mt-0.5">სპეციალიზაცია / მიმართულება</p>
+                  <p id="outBio" class="text-xs sm:text-sm text-slate-700 mt-3 leading-relaxed">
+                    შეავსე მარცხნივ მოცემული კითხვები ან დააჭირე „მაგალიტის შევსება“-ს, რათა AI ასისტენტმა შექმნას შენი პროფესიული პორტფოლიო და CV.
+                  </p>
+                </div>
+
+                <div>
+                  <h4 class="text-xs font-extrabold uppercase tracking-wider text-brandBlue-600 mb-2">გამორჩეული ქეის-სტადი (Case Study)</h4>
+                  <div class="p-4 rounded-2xl bg-brandBlue-50/70 border-2 border-brandBlue-200 space-y-2">
+                    <p id="outProjTitle" class="font-extrabold text-slate-900">პროექტის დასახელება</p>
+                    <p id="outProjProblem" class="text-xs text-slate-700 leading-relaxed">პრობლემა და შენი როლი გამოჩნდება აქ...</p>
+                    <p id="outProjOutcome" class="text-xs font-bold text-brandBlue-700 leading-relaxed">გაზომვადი შედეგები გამოჩნდება აქ...</p>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 class="text-xs font-extrabold uppercase tracking-wider text-brandPink-600 mb-2">უნარები და ინსტრუმენტები</h4>
+                  <div id="outSkillsContainer" class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-xl bg-brandBlue-50 border border-brandBlue-200 text-xs font-bold text-brandBlue-700">კომუნიკაცია</span>
+                    <span class="px-3 py-1 rounded-xl bg-brandPink-50 border border-brandPink-200 text-xs font-bold text-brandPink-700">პროექტების მართვა</span>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-2">მტკიცებულებები და სერტიფიკატები (არქივიდან)</h4>
+                  <div id="outArchiveProofs" class="grid grid-cols-2 gap-2.5 text-xs">
+                    <!-- Automatically populated from Archive -->
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t-2 border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                  <span id="outContact" class="font-bold">კონტაქტი: email@example.ge</span>
+                  <span class="font-extrabold text-brandPink-500">კარიბჭე AI CV</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Premium Upgrade Info Modal -->
+  <div id="premiumModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-2 border-brandPink-200 relative">
+      <button onclick="closePremiumModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-brandPink-50 text-brandPink-600 hover:bg-brandPink-100 flex items-center justify-center font-extrabold">✕</button>
+      <span class="px-3 py-1 rounded-xl text-xs font-extrabold bg-brandPink-50 text-brandPink-600">პრემიუმ შესაძლებლობები</span>
+      <h3 class="text-2xl font-extrabold text-slate-900 mt-3 mb-2">გადადი პრემიუმ ვერსიაზე</h3>
+      <p class="text-sm text-slate-600 mb-5">ამჟამად იყენებ პლატფორმის <strong>უფასო ვერსიას</strong>, რომელიც მოიცავს AI ძიებას, შენახვას, 50 ფოტოს არქივს და AI პორტფოლიოს. პრემიუმი დამატებით გთავაზობს:</p>
+      <ul class="space-y-2.5 text-sm text-slate-700 mb-6 font-medium">
+        <li class="flex items-center gap-2"><span class="text-brandPink-500 font-extrabold">★</span> AI სამოტივაციო წერილის გენერატორი კონკრეტულ გრანტზე</li>
+        <li class="flex items-center gap-2"><span class="text-brandPink-500 font-extrabold">★</span> ულიმიტო სერტიფიკატების არქივი (50+ ფოტო)</li>
+        <li class="flex items-center gap-2"><span class="text-brandPink-500 font-extrabold">★</span> პერსონალური AI გასაუბრების სიმულაცია</li>
+      </ul>
+      <div class="flex gap-3">
+        <button onclick="closePremiumModal()" class="flex-1 py-3 rounded-2xl text-sm font-extrabold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all">გასაგებია</button>
+        <a href="https://tokotoko10210w.github.io/cnbdb/?fbclid=IwZXh0bgNhZW0CMTEAcGRvZgNzcnRjBmFwcF9pZA80Mzc2MjYzMTY5NzM3ODgAAR-hZqQ9D3CpO0eWoqRA7AkgaK8Dg9ZGdNd5_yWBPIyLevVtcOxz2iLNRRhkDw_aem_YNQbs21dKnoCW36p_9QBwA"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="flex-1 py-3 rounded-2xl text-sm font-extrabold text-white bg-brandPink-500 hover:bg-brandPink-600 text-center transition-all">
+          განახლება
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Preview Modal for Archive -->
+  <div id="imagePreviewModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeImagePreview()">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-4 shadow-2xl border-2 border-brandBlue-200" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100 px-2">
+        <h4 id="previewModalTitle" class="font-extrabold text-slate-900 text-sm"></h4>
+        <button onclick="closeImagePreview()" class="w-8 h-8 rounded-full bg-brandBlue-50 text-brandBlue-600 font-extrabold">✕</button>
+      </div>
+      <img id="previewModalImg" src="" alt="Preview" class="w-full max-h-[70vh] object-contain rounded-2xl bg-slate-50" />
+    </div>
+  </div>
+
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    // 1. CATEGORIES WITH EMOJIS FOR LEFT SIDEBAR (Georgian)
+    const CATEGORIES = [
+      { id: 'all', label: 'ყველა შესაძლებლობა', icon: '🌟' },
+      { id: 'exchange', label: 'გაცვლითი პროგრამები', icon: '✈️' },
+      { id: 'universities', label: 'უნივერსიტეტები', icon: '🎓' },
+      { id: 'coding', label: 'კოდირება', icon: '💻' },
+      { id: 'design', label: 'დიზაინი', icon: '🎨' },
+      { id: 'art', label: 'ხელოვნება', icon: '🖼️' },
+      { id: 'law', label: 'სამართალი', icon: '⚖️' },
+      { id: 'math_science', label: 'მათემატიკა/მეცნიერება', icon: '🔬' },
+      { id: 'literature', label: 'ლიტერატურა', icon: '📚' },
+      { id: 'competitions', label: 'კონკურსები', icon: '🏆' },
+      { id: 'volunteering', label: 'მოხალისეობა', icon: '🤝' },
+      { id: 'environment', label: 'გარემო', icon: '🌿' },
+      { id: 'projects', label: 'პროექტები', icon: '🚀' }
+    ];
+
+    // Current reference date: Monday, Dec 14, 2026
+    const CURRENT_DATE_STR = '2026-12-14';
+
+    // 2. CURATED OPPORTUNITIES DATABASE (Including 2 expired items to demonstrate AI Auto-Expiration Removal)
+    const INITIAL_OPPORTUNITIES = [
+      {
+        id: 'opp-exp-1',
+        title: 'შემოდგომის სტუდენტური ბანაკი ბაკურიანში (ვადაგასული)',
+        category: 'projects',
+        categoryLabel: 'პროექტები',
+        source: 'Instagram • @youth_camp_ge',
+        deadline: '2026-12-10',
+        deadlineText: '10 დეკემბერი, 2026',
+        description: 'AI შეტყობინება: ამ პროექტზე რეგისტრაციის ვადა უკვე ამოიწურა (10 დეკემბერი). AI აგენტი ავტომატურად შლის მას ფიდიდან.',
+        url: 'https://youth.gov.ge/',
+        accent: 'pink',
+        image: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'opp-exp-2',
+        title: 'დეკემბრის დიზაინ-მარათონი თბილისში (ვადაგასული)',
+        category: 'design',
+        categoryLabel: 'დიზაინი',
+        source: 'Facebook • Creative Georgia',
+        deadline: '2026-12-12',
+        deadlineText: '12 დეკემბერი, 2026',
+        description: 'AI შეტყობინება: კონკურსის დედლაინი გავიდა. AI აგენტი ასუფთავებს სივრცეს, რომ მხოლოდ აქტიური განცხადებები დარჩეს.',
+        url: 'https://www.behance.net/',
+        accent: 'blue',
+        image: 'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'opp-1',
+        title: 'Erasmus+ ახალგაზრდული გაცვლითი პროგრამა ბერლინში',
+        category: 'exchange',
+        categoryLabel: 'გაცვლითი პროგრამები',
+        source: 'Instagram • @erasmus_georgia',
+        deadline: '2026-12-28',
+        deadlineText: '28 დეკემბერი, 2026',
+        description: 'AI რეზიუმე: სრულად დაფინანსებული 8-დღიანი გაცვლითი პროგრამა 18-25 წლის ახალგაზრდებისთვის. იფარება მგზავრობა, საცხოვრებელი და კვება. სამუშაო ენა — ინგლისური.',
+        url: 'https://erasmus-plus.ec.europa.eu/',
+        accent: 'blue',
+        image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'opp-2',
+        title: 'თსუ-ის ღია კარის დღე აბიტურიენტებისთვის',
+        category: 'universities',
+        categoryLabel: 'უნივერსიტეტები',
+        source: 'tsu.ge • ოფიციალური საიტი',
+        deadline: '2026-12-18',
+        deadlineText: '18 დეკემბერი, 2026',
+        description: 'AI რეზიუმე: ივანე ჯავახიშვილის სახელობის თბილისის სახელმწიფო უნივერსიტეტი იწვევს აბიტურიენტებს ფაკულტეტების გაცნობაზე, ლაბორატორიების ტურსა და ლექტორებთან შეხვედრაზე.',
+        url: 'https://www.tsu.ge/',
+        accent: 'pink',
+        image: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'opp-3',
+        title: 'GITA სტუდენტური AI და კოდირების ჰაკათონი',
+        category: 'coding',
+        categoryLabel: 'კოდირება',
+        source: 'Facebook • GITA Tech Park',
+        deadline: '2027-01-15',
+        deadlineText: '15 იანვარი, 2027',
+        description: 'AI რეზიუმე: 48-საათიანი ჰაკათონი ტექნოპარკში. შექმენი ინოვაციური პროტოტიპი გუნდთან ერთად და მოიპოვე 10,000 ლარიანი საპრიზო ფონდი და მენტორობა.',
+        url: 'https://gita.gov.ge/',
+        accent: 'blue',
+        image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'opp-4',
+        title: 'ახალგაზრდა იურისტთა იმიტირებული სასამართლო პროცესი',
+        category: 'law',
+        categoryLabel: 'სამართალი',
+        source: 'Instagram • @young_lawyers_ge',
+        deadline: '2027-01-10',
+        deadlineText: '10 იანვარი, 2027',
+        description: 'AI რეზიუმე: ეროვნული შეჯიბრი სამართლის სტუდენტებისთვის საკონსტიტუციო და ადამიანის უფლებათა სამართალში. მონაწილეებს გადაეცემათ ორენოვანი სერტიფიკატები.',
+        url: 'https://gyla.ge/',
+        accent: 'pink',
+        image: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'opp-5',
+        title: 'ეკო-მოხალისეობა ბორჯომ-ხარაგაულის ეროვნულ პარკში',
+        category: 'environment',
+        categoryLabel: 'გარემო',
+        source: 'apa.gov.ge • გარემოს დაცვა',
+        deadline: '2027-01-20',
+        deadlineText: '20 იანვარი, 2027',
+        description: 'AI რეზიუმე: შემოუერთდი გარემოსდაცვით ახალგაზრდულ ბანაკს! ბილიკების მარკირება, ეკო-განათლება და საველე ექსპედიციები სრული დაფინანსებით.',
+        url: 'https://apa.gov.ge/',
+        accent: 'blue',
+        image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'opp-6',
+        title: 'UI/UX დიზაინისა და ბრენდინგის კონკურსი „ახალი ხედვა“',
+        category: 'design',
+        categoryLabel: 'დიზაინი',
+        source: 'Instagram • @designhub_tbilisi',
+        deadline: '2026-12-30',
+        deadlineText: '30 დეკემბერი, 2026',
+        description: 'AI რეზიუმე: შექმენი თანამედროვე მობილური აპლიკაციის კონცეფცია Figma-ში. გამარჯვებულები გაივლიან ანაზღაურებად სტაჟირებას წამყვან დიზაინ სტუდიაში.',
+        url: 'https://www.behance.net/',
+        accent: 'pink',
+        image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'opp-7',
+        title: 'ნორჩ მათემატიკოსთა და ფიზიკოსთა ზამთრის ოლიმპიადა',
+        category: 'math_science',
+        categoryLabel: 'მათემატიკა/მეცნიერება',
+        source: 'mes.gov.ge • განათლების პორტალი',
+        deadline: '2027-01-12',
+        deadlineText: '12 იანვარი, 2027',
+        description: 'AI რეზიუმე: IX-XII კლასის მოსწავლეებისთვის ტარდება ორტურიანი ოლიმპიადა. ფინალისტები მოიპოვებენ STEM საზაფხულო სკოლის სტიპენდიას.',
+        url: 'https://mes.gov.ge/',
+        accent: 'blue',
+        image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'opp-8',
+        title: 'ახალგაზრდა მწერალთა და პოეტთა ლიტერატურული პრემია',
+        category: 'literature',
+        categoryLabel: 'ლიტერატურა',
+        source: 'Facebook • ლიტერატურული კლუბი',
+        deadline: '2027-02-01',
+        deadlineText: '1 თებერვალი, 2027',
+        description: 'AI რეზიუმე: გამოაგზავნე შენი მოთხრობა ან ესე ქართულ ენაზე. საუკეთესო 20 ნაწარმოები დაიბეჭდება ყოველწლიურ ახალგაზრდულ კრებულში.',
+        url: 'https://writershouse.ge/',
+        accent: 'pink',
+        image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'opp-9',
+        title: 'თანამედროვე ვიზუალური ხელოვნების გამოფენა „ფერები“',
+        category: 'art',
+        categoryLabel: 'ხელოვნება',
+        source: 'Instagram • @artspace_ge',
+        deadline: '2027-01-18',
+        deadlineText: '18 იანვარი, 2027',
+        description: 'AI რეზიუმე: ღია კონკურსი ახალგაზრდა მხატვრებისა და ილუსტრატორებისთვის. შერჩეული ნამუშევრები გამოიფინება თბილისის გალერეაში.',
+        url: 'https://art.gov.ge/',
+        accent: 'blue',
+        image: 'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'opp-10',
+        title: 'წითელი ჯვრის ახალგაზრდული მოხალისეთა პროგრამა',
+        category: 'volunteering',
+        categoryLabel: 'მოხალისეობა',
+        source: 'redcross.ge • ოფიციალური გვერდი',
+        deadline: '2027-01-25',
+        deadlineText: '25 იანვარი, 2027',
+        description: 'AI რეზიუმე: გახდი სერტიფიცირებული მოხალისე პირველადი დახმარებისა და სოციალური მხარდაჭერის მიმართულებით საქართველოს 10 ქალაქში.',
+        url: 'https://redcross.ge/',
+        accent: 'pink',
+        image: 'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'opp-11',
+        title: 'თავისუფალი და აგრარული უნივერსიტეტების ღია კარის დღე',
+        category: 'universities',
+        categoryLabel: 'უნივერსიტეტები',
+        source: 'freeuni.edu.ge • ოფიციალური საიტი',
+        deadline: '2026-12-26',
+        deadlineText: '26 დეკემბერი, 2026',
+        description: 'AI რეზიუმე: გაეცანი საბაკალავრო პროგრამებს, დაფინანსების მოპოვების გზებსა და სტუდენტურ ცხოვრებას კახა ბენდუქიძის კამპუსში.',
+        url: 'https://freeuni.edu.ge/',
+        accent: 'blue',
+        image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'opp-12',
+        title: 'სოციალური მეწარმეობის სტუდენტური პროექტების კონკურსი',
+        category: 'competitions',
+        categoryLabel: 'კონკურსები',
+        source: 'Instagram • @socialimpact_ge',
+        deadline: '2027-02-05',
+        deadlineText: '5 თებერვალი, 2027',
+        description: 'AI რეზიუმე: წარადგინე იდეა, რომელიც შენს თემში სოციალურ ან საგანმანათლებლო პრობლემას აგვარებს. საუკეთესო გუნდები მიიღებენ საგრანტო დაფინანსებას.',
+        url: 'https://csrdg.ge/',
+        accent: 'pink',
+        image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    // 3. STATE MANAGEMENT
+    let opportunities = [...INITIAL_OPPORTUNITIES];
+    let showExpiredItems = false; // By default AI keeps expired opportunities hidden/cleaned
+    let selectedCategory = 'all';
+    let searchQuery = '';
+    let savedIds = JSON.parse(localStorage.getItem('karibche_saved_ids') || '[]');
+    let archiveItems = JSON.parse(localStorage.getItem('karibche_archive_items') || 'null');
+
+    if (!archiveItems) {
+      archiveItems = [
+        {
+          id: 'arch-sample-1',
+          title: 'Erasmus+ Youth Exchange სერტიფიკატი',
+          category: 'გაცვლითი პროგრამა',
+          date: '10 დეკ, 2026',
+          image: 'https://images.unsplash.com/photo-1589330694653-ded6df03f754?auto=format&fit=crop&w=600&q=80'
+        },
+        {
+          id: 'arch-sample-2',
+          title: 'GITA სტუდენტური ჰაკათონის მონაწილე',
+          category: 'პროექტის მტკიცებულება',
+          date: '02 დეკ, 2026',
+          image: 'https://images.unsplash.com/photo-1523289333742-be1143f6b766?auto=format&fit=crop&w=600&q=80'
+        }
+      ];
+      localStorage.setItem('karibche_archive_items', JSON.stringify(archiveItems));
+    }
+
+    // Helper: Calculate days remaining until deadline
+    function getDeadlineStatus(deadlineStr) {
+      const today = new Date(CURRENT_DATE_STR + 'T00:00:00');
+      const target = new Date(deadlineStr + 'T00:00:00');
+      const diffMs = target - today;
+      const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+
+      if (diffDays < 0) {
+        return {
+          isExpired: true,
+          daysLeft: diffDays,
+          badgeText: `ვადა გავიდა (${Math.abs(diffDays)} დღის წინ)`,
+          badgeStyle: 'bg-rose-500 text-white border-rose-600'
+        };
+      } else if (diffDays === 0) {
+        return {
+          isExpired: false,
+          daysLeft: 0,
+          badgeText: '🔥 იწურება დღეს!',
+          badgeStyle: 'bg-brandPink-500 text-white border-brandPink-600'
+        };
+      } else if (diffDays <= 5) {
+        return {
+          isExpired: false,
+          daysLeft: diffDays,
+          badgeText: `🔥 დარჩა ${diffDays} დღე`,
+          badgeStyle: 'bg-brandPink-500 text-white border-brandPink-600'
+        };
+      } else {
+        return {
+          isExpired: false,
+          daysLeft: diffDays,
+          badgeText: `⏳ დარჩა ${diffDays} დღე`,
+          badgeStyle: 'bg-white text-brandBlue-700 border-brandBlue-200'
+        };
+      }
+    }
+
+    // Toggle showing expired opportunities so user can inspect and test AI cleanup
+    function toggleShowExpiredDemo() {
+      const expiredList = opportunities.filter(o => getDeadlineStatus(o.deadline).isExpired);
+      if (expiredList.length === 0) {
+        showToast('ვადაგასული განცხადებები უკვე წაშლილია AI-ის მიერ! ✨');
+        return;
+      }
+      showExpiredItems = !showExpiredItems;
+      const btn = document.getElementById('toggleExpiredBtn');
+      const bannerText = document.getElementById('aiStatusBannerText');
+
+      if (showExpiredItems) {
+        btn.classList.add('bg-brandPink-500', 'text-white');
+        btn.classList.remove('bg-brandPink-50', 'text-brandPink-600');
+        bannerText.innerHTML = `<strong>სატესტო რეჟიმი:</strong> ნაჩვენებია ${expiredList.length} ვადაგასული განცხადებაც. დააჭირე <em>„AI განახლება & ვადაგასულის წაშლა“</em>-ს მათ გასასუფთავებლად!`;
+      } else {
+        btn.classList.remove('bg-brandPink-500', 'text-white');
+        btn.classList.add('bg-brandPink-50', 'text-brandPink-600');
+        bannerText.innerHTML = `<strong>AI აგენტი:</strong> ვადაგასული კონკურსები დამალულია/წაშლილია. ნაჩვენებია მხოლოდ აქტიური შესაძლებლობები!`;
+      }
+      renderFeed();
+    }
+
+    // AI Expiration Cleanup & Live Refresh Action
+    function runAiExpirationCleanup() {
+      const bannerText = document.getElementById('aiStatusBannerText');
+      bannerText.innerHTML = `<strong>AI აგენტი მუშაობს...</strong> მოწმდება დედლაინები და სოციალური ქსელების განახლებები ↻`;
+
+      // Animate expired cards if visible
+      document.querySelectorAll('[data-expired="true"]').forEach(el => {
+        el.classList.add('card-sweeping');
+      });
+
+      setTimeout(() => {
+        const beforeLen = opportunities.length;
+        opportunities = opportunities.filter(o => !getDeadlineStatus(o.deadline).isExpired);
+        const removedCount = beforeLen - opportunities.length;
+        showExpiredItems = false;
+
+        // Also add a fresh opportunity if not yet added
+        let addedMsg = '';
+        if (!opportunities.some(o => o.id === 'opp-fresh-ai')) {
+          opportunities.unshift({
+            id: 'opp-fresh-ai',
+            title: 'BTU-სა და NASA Space Apps ახალგაზრდული ვორქშოპი',
+            category: 'math_science',
+            categoryLabel: 'მათემატიკა/მეცნიერება',
+            source: 'Instagram • @btu_georgia (ახლახან დაემატა)',
+            deadline: '2027-01-29',
+            deadlineText: '29 იანვარი, 2027',
+            description: 'AI რეზიუმე: ბიზნესისა და ტექნოლოგიების უნივერსიტეტი იწვევს სკოლის მოსწავლეებსა და სტუდენტებს კოსმოსური ტექნოლოგიებისა და ინოვაციების ვორქშოპზე.',
+            url: 'https://btu.edu.ge/',
+            accent: 'pink',
+            image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80'
+          });
+          addedMsg = ' და დაემატა 1 ახალი პროგრამა';
+        }
+
+        const expiredBadge = document.getElementById('expiredCountBadge');
+        if (expiredBadge) expiredBadge.textContent = '0';
+
+        const toggleBtn = document.getElementById('toggleExpiredBtn');
+        if (toggleBtn) {
+          toggleBtn.classList.remove('bg-brandPink-500', 'text-white');
+          toggleBtn.classList.add('bg-brandPink-50', 'text-brandPink-600');
+        }
+
+        const summary = removedCount > 0
+          ? `AI აგენტმა წაშალა ${removedCount} ვადაგასული კონკურსი${addedMsg}!`
+          : `ყველა დედლაინი შემოწმდა${addedMsg} • 0 ვადაგასული!`;
+
+        bannerText.innerHTML = `<strong>AI სინქრონიზაცია დასრულდა:</strong> ${summary}`;
+        showToast(summary + ' ✨');
+        renderCategories();
+        renderFeed();
+      }, 500);
+    }
+
+    // 4. NAVIGATION & SIDEBAR DRAWER
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('leftSidebar');
+      const backdrop = document.getElementById('mobileSidebarBackdrop');
+      const isClosed = sidebar.classList.contains('-translate-x-full');
+
+      if (isClosed) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function closeMobileSidebarIfOpen() {
+      const sidebar = document.getElementById('leftSidebar');
+      const backdrop = document.getElementById('mobileSidebarBackdrop');
+      if (sidebar && !sidebar.classList.contains('-translate-x-full')) {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function handleRegistrationClick() {
+      showToast('რეგისტრაციის გვერდი გაიხსნა! პლატფორმა გააქტიურდა ✨');
+      setTimeout(() => {
+        enterPlatform();
+      }, 600);
+    }
+
+    function enterPlatform() {
+      document.getElementById('landingView').classList.add('hidden');
+      document.getElementById('platformView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderCategories();
+      renderFeed();
+      updateSavedBadges();
+      renderArchive();
+      renderArchiveProofsInPortfolio();
+    }
+
+    function exitToLanding() {
+      closeMobileSidebarIfOpen();
+      document.getElementById('platformView').classList.add('hidden');
+      document.getElementById('landingView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTab(tabName) {
+      const tabs = ['feed', 'saved', 'archive', 'portfolio'];
+      tabs.forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add('hidden');
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (navBtn) {
+          navBtn.classList.remove('bg-brandBlue-500', 'bg-brandPink-500', 'text-white', 'shadow-sm', 'font-extrabold');
+          navBtn.classList.add('text-slate-700', 'font-bold');
+        }
+      });
+
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      const activeNav = document.getElementById(`nav-${tabName}`);
+      if (activeNav) {
+        const activeBg = (tabName === 'saved' || tabName === 'portfolio') ? 'bg-brandPink-500' : 'bg-brandBlue-500';
+        activeNav.classList.add(activeBg, 'text-white', 'shadow-sm', 'font-extrabold');
+        activeNav.classList.remove('text-slate-700', 'font-bold');
+      }
+
+      if (tabName === 'saved') renderSaved();
+      if (tabName === 'archive') renderArchive();
+      if (tabName === 'portfolio') renderArchiveProofsInPortfolio();
+      closeMobileSidebarIfOpen();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 5. LEFT SIDEBAR CATEGORY FILTERS & FEED RENDERING
+    function renderCategories() {
+      const container = document.getElementById('categoryFilterContainer');
+      const visibleOpps = opportunities.filter(o => showExpiredItems || !getDeadlineStatus(o.deadline).isExpired);
+
+      container.innerHTML = CATEGORIES.map((cat, idx) => {
+        const isActive = selectedCategory === cat.id;
+        const count = cat.id === 'all'
+          ? visibleOpps.length
+          : visibleOpps.filter(o => o.category === cat.id).length;
+
+        const activeStyle = idx % 2 === 0
+          ? 'bg-brandBlue-50 text-brandBlue-700 border-brandBlue-300 font-extrabold'
+          : 'bg-brandPink-50 text-brandPink-700 border-brandPink-300 font-extrabold';
+
+        return `
+          <button onclick="selectCategory('${cat.id}')"
+                  class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-[13px] border transition-all ${
+                    isActive
+                      ? activeStyle
+                      : 'border-transparent text-slate-600 font-semibold hover:bg-slate-50 hover:text-slate-900'
+                  }">
+            <span class="flex items-center gap-2 truncate">
+              <span>${cat.icon}</span>
+              <span class="truncate">${cat.label}</span>
+            </span>
+            <span class="text-[11px] px-1.5 py-0.5 rounded-md ${isActive ? 'bg-white text-slate-800 font-extrabold' : 'text-slate-400'}">
+              ${count}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      selectedCategory = catId;
+      // Switch to feed tab automatically if user clicks a category while on another tab
+      if (document.getElementById('tab-feed').classList.contains('hidden')) {
+        switchTab('feed');
+      }
+      renderCategories();
+      renderFeed();
+      closeMobileSidebarIfOpen();
+    }
+
+    function handleSearchInput() {
+      searchQuery = document.getElementById('aiSearchInput').value.trim().toLowerCase();
+      renderFeed();
+    }
+
+    function runAiSmartSearch() {
+      const query = document.getElementById('aiSearchInput').value.trim();
+      if (!query) {
+        showToast('ჩაწერე საძიებო სიტყვა AI ძიებისთვის');
+        return;
+      }
+      searchQuery = query.toLowerCase();
+      renderFeed();
+
+      const bannerText = document.getElementById('aiStatusBannerText');
+      bannerText.innerHTML = `<strong>AI ძიება:</strong> ნაპოვნია შესაბამისი შესაძლებლობები მოთხოვნაზე <em>„${query}“</em>.`;
+    }
+
+    function clearSearchAndFilters() {
+      searchQuery = '';
+      selectedCategory = 'all';
+      document.getElementById('aiSearchInput').value = '';
+      document.getElementById('aiStatusBannerText').innerHTML = `<strong>AI აგენტი:</strong> ვადაგასული კონკურსები ავტომატურად იშლება. ქვემოთ ნაჩვენებია ყველა აქტიური შესაძლებლობა!`;
+      renderCategories();
+      renderFeed();
+    }
+
+    function createOpportunityCardHTML(item) {
+      const isSaved = savedIds.includes(item.id);
+      const status = getDeadlineStatus(item.deadline);
+
+      // Distinct Sky Blue vs Vibrant Pink Card Borders & Accents (No blended gradients)
+      const cardBorderClass = status.isExpired
+        ? 'border-rose-300 bg-rose-50/30 opacity-85'
+        : item.accent === 'pink'
+          ? 'border-brandPink-200 bg-white hover:shadow-playful-pink'
+          : 'border-brandBlue-200 bg-white hover:shadow-playful-blue';
+
+      const catBadgeClass = item.accent === 'pink'
+        ? 'bg-brandPink-500 text-white'
+        : 'bg-brandBlue-500 text-white';
+
+      const visitBtnClass = item.accent === 'pink'
+        ? 'bg-brandPink-500 hover:bg-brandPink-600 text-white'
+        : 'bg-brandBlue-500 hover:bg-brandBlue-600 text-white';
+
+      return `
+        <article data-expired="${status.isExpired}" class="rounded-3xl border-2 ${cardBorderClass} shadow-soft overflow-hidden flex flex-col justify-between transition-all duration-200 group">
+          <div>
+            <!-- Top Post Header (Instagram style) -->
+            <div class="px-4 py-3 flex items-center justify-between border-b border-slate-100">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full ${item.accent === 'pink' ? 'bg-brandPink-500' : 'bg-brandBlue-500'} shrink-0"></span>
+                <span class="text-xs font-extrabold text-slate-700 truncate">${item.source}</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold ${catBadgeClass} shrink-0">
+                ${item.categoryLabel}
+              </span>
+            </div>
+
+            <!-- Post Visual Image + Expiration Countdown Pill -->
+            <div class="relative h-48 bg-slate-100 overflow-hidden">
+              <img src="${item.image}"
+                   alt="${item.title}"
+                   onerror="this.src='https://placehold.co/800x450/F0F8FF/0095FF?text=%E1%83%99%E1%83%90%E1%83%A0%E1%83%98%E1%83%91%E1%83%AD%E1%83%94'"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${status.isExpired ? 'grayscale' : ''}" />
+
+              <!-- Live Countdown Status Badge -->
+              <div class="absolute top-3 right-3 px-3 py-1 rounded-xl border text-[11px] font-extrabold shadow-sm ${status.badgeStyle}">
+                ${status.badgeText}
+              </div>
+
+              <!-- Exact Date Pill -->
+              <div class="absolute bottom-3 left-3 px-3 py-1 rounded-xl bg-white/95 text-[11px] font-extrabold text-slate-800 shadow-sm">
+                📅 ბოლო ვადა: ${item.deadlineText}
+              </div>
+            </div>
+
+            <!-- Content & AI Description -->
+            <div class="p-5">
+              <h3 class="text-base font-extrabold text-slate-900 leading-snug mb-2">
+                ${item.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                ${item.description}
+              </p>
+            </div>
+          </div>
+
+          <!-- Card Footer Actions -->
+          <div class="px-5 pb-5 pt-2 flex items-center gap-2.5">
+            <button onclick="toggleSaveOpportunity('${item.id}')"
+                    class="flex-1 py-2.5 px-3 rounded-2xl text-xs font-extrabold border-2 transition-all flex items-center justify-center gap-1.5 ${
+                      isSaved
+                        ? 'bg-brandPink-50 border-brandPink-400 text-brandPink-600'
+                        : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-brandPink-300 hover:text-brandPink-600'
+                    }">
+              <span>${isSaved ? '💖' : '🤍'}</span>
+              <span>${isSaved ? 'შენახულია' : 'შენახვა'}</span>
+            </button>
+
+            <a href="${item.url}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="flex-1 py-2.5 px-3 rounded-2xl text-xs font-extrabold ${visitBtnClass} transition-all flex items-center justify-center gap-1 shadow-sm">
+              <span>საიტზე გადასვლა</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFeed() {
+      const grid = document.getElementById('opportunitiesGrid');
+      const emptyState = document.getElementById('emptyFeedState');
+      const countEl = document.getElementById('feedCount');
+      const sidebarCountEl = document.getElementById('sidebarActiveCount');
+      const filterLabelEl = document.getElementById('activeFilterLabel');
+
+      const activeTotal = opportunities.filter(o => !getDeadlineStatus(o.deadline).isExpired).length;
+      if (sidebarCountEl) sidebarCountEl.textContent = activeTotal;
+
+      const filtered = opportunities.filter(item => {
+        const status = getDeadlineStatus(item.deadline);
+        if (!showExpiredItems && status.isExpired) return false;
+
+        const matchesCat = selectedCategory === 'all' || item.category === selectedCategory;
+        const matchesQuery = !searchQuery ||
+          item.title.toLowerCase().includes(searchQuery) ||
+          item.description.toLowerCase().includes(searchQuery) ||
+          item.categoryLabel.toLowerCase().includes(searchQuery) ||
+          item.source.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesQuery;
+      });
+
+      countEl.textContent = filtered.length;
+      const catObj = CATEGORIES.find(c => c.id === selectedCategory);
+      filterLabelEl.textContent = selectedCategory === 'all'
+        ? '(ყველა მიმართულება • ფილტრის გარეშე)'
+        : `(${catObj ? catObj.label : ''})`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        grid.innerHTML = filtered.map(createOpportunityCardHTML).join('');
+      }
+    }
+
+    // 6. SAVED OPPORTUNITIES
+    function toggleSaveOpportunity(id) {
+      if (savedIds.includes(id)) {
+        savedIds = savedIds.filter(item => item !== id);
+        showToast('ამოიშალა შენახულებიდან');
+      } else {
+        savedIds.push(id);
+        showToast('შენახულია! იხილე „შენახული პოსტები“ გვერდზე 💖');
+      }
+      localStorage.setItem('karibche_saved_ids', JSON.stringify(savedIds));
+      updateSavedBadges();
+      renderFeed();
+      if (!document.getElementById('tab-saved').classList.contains('hidden')) {
+        renderSaved();
+      }
+    }
+
+    function updateSavedBadges() {
+      const desktopBadge = document.getElementById('savedBadgeDesktop');
+      if (desktopBadge) desktopBadge.textContent = savedIds.length;
+    }
+
+    function renderSaved() {
+      const grid = document.getElementById('savedGrid');
+      const emptyState = document.getElementById('emptySavedState');
+      const savedOpps = opportunities.filter(o => savedIds.includes(o.id));
+
+      if (savedOpps.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        grid.innerHTML = savedOpps.map(createOpportunityCardHTML).join('');
+      }
+    }
+
+    // 7. ARCHIVE (UP TO 50 PHOTOS FOR CERTIFICATES & EVIDENCE)
+    function handleArchiveUpload(event) {
+      const files = Array.from(event.target.files);
+      if (!files.length) return;
+
+      const remainingSlots = 50 - archiveItems.length;
+      if (remainingSlots <= 0) {
+        showToast('არქივი სავსეა (მაქსიმუმ 50 ფოტო)!');
+        return;
+      }
+
+      const filesToProcess = files.slice(0, remainingSlots);
+      const customTitle = document.getElementById('archiveTitleInput').value.trim();
+      const category = document.getElementById('archiveCategoryInput').value;
+
+      filesToProcess.forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const newItem = {
+            id: 'arch-' + Date.now() + '-' + idx,
+            title: customTitle || file.name.replace(/\.[^/.]+$/, ''),
+            category: category,
+            date: '14 დეკ, 2026',
+            image: e.target.result
+          };
+          archiveItems.unshift(newItem);
+          try {
+            localStorage.setItem('karibche_archive_items', JSON.stringify(archiveItems));
+          } catch (err) {}
+          renderArchive();
+          renderArchiveProofsInPortfolio();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('archiveTitleInput').value = '';
+      event.target.value = '';
+      showToast(`ატვირთულია ${filesToProcess.length} ფოტო არქივში!`);
+    }
+
+    function deleteArchiveItem(id) {
+      archiveItems = archiveItems.filter(item => item.id !== id);
+      localStorage.setItem('karibche_archive_items', JSON.stringify(archiveItems));
+      renderArchive();
+      renderArchiveProofsInPortfolio();
+      showToast('ფოტო წაიშალა არქივიდან');
+    }
+
+    function renderArchive() {
+      const grid = document.getElementById('archiveGrid');
+      const countText = document.getElementById('archiveCountText');
+      const sidebarBadge = document.getElementById('archiveSidebarBadge');
+      const progressBar = document.getElementById('archiveProgressBar');
+
+      if (countText) countText.textContent = archiveItems.length;
+      if (sidebarBadge) sidebarBadge.textContent = `${archiveItems.length}/50`;
+      const pct = Math.min(100, Math.round((archiveItems.length / 50) * 100));
+      if (progressBar) progressBar.style.width = `${Math.max(4, pct)}%`;
+
+      grid.innerHTML = archiveItems.map(item => `
+        <div class="bg-white rounded-3xl border-2 border-brandBlue-200 shadow-soft overflow-hidden group flex flex-col justify-between">
+          <div>
+            <div class="relative h-44 bg-slate-100 cursor-pointer overflow-hidden" onclick="openImagePreview('${item.id}')">
+              <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-xl bg-brandBlue-500 text-white text-[11px] font-extrabold shadow-sm">
+                ${item.category}
+              </span>
+            </div>
+            <div class="p-4">
+              <h4 class="text-sm font-extrabold text-slate-900 line-clamp-2">${item.title}</h4>
+              <p class="text-[11px] text-slate-400 mt-1">ატვირთულია: ${item.date}</p>
+            </div>
+          </div>
+          <div class="px-4 pb-4 pt-2 flex items-center justify-between gap-2">
+            <button onclick="openImagePreview('${item.id}')" class="flex-1 py-2 rounded-xl text-xs font-extrabold text-brandBlue-600 bg-brandBlue-50 border border-brandBlue-200 hover:bg-brandBlue-100 transition-all">
+              ნახვა
+            </button>
+            <button onclick="deleteArchiveItem('${item.id}')" class="py-2 px-3 rounded-xl text-xs font-extrabold text-brandPink-600 bg-brandPink-50 border border-brandPink-200 hover:bg-brandPink-100 transition-all">
+              წაშლა
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openImagePreview(id) {
+      const item = archiveItems.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('previewModalTitle').textContent = `${item.title} (${item.category})`;
+      document.getElementById('previewModalImg').src = item.image;
+      document.getElementById('imagePreviewModal').classList.remove('hidden');
+    }
+
+    function closeImagePreview() {
+      document.getElementById('imagePreviewModal').classList.add('hidden');
+    }
+
+    // 8. AI PORTFOLIO & CV ASSISTANT
+    function renderArchiveProofsInPortfolio() {
+      const container = document.getElementById('outArchiveProofs');
+      if (!container) return;
+
+      if (archiveItems.length === 0) {
+        container.innerHTML = `<p class="col-span-2 text-xs text-slate-400">არქივში სერტიფიკატები ჯერ არ არის ატვირთული.</p>`;
+        return;
+      }
+
+      container.innerHTML = archiveItems.slice(0, 4).map(item => `
+        <div class="p-2.5 rounded-2xl bg-brandBlue-50/70 border border-brandBlue-200 flex items-center gap-2.5">
+          <img src="${item.image}" alt="${item.title}" class="w-10 h-10 rounded-xl object-cover shrink-0" />
+          <div class="min-w-0">
+            <p class="font-extrabold text-slate-800 truncate">${item.title}</p>
+            <p class="text-[10px] text-brandBlue-600 font-bold">${item.category}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function fillSamplePortfolioData() {
+      document.getElementById('pfFullName').value = 'მარიამ კვარაცხელია';
+      document.getElementById('pfRole').value = 'პროექტების მენეჯერი და ციფრული ინოვაციების ენთუზიასტი';
+      document.getElementById('pfBio').value = 'ვარ სტუდენტი და ახალგაზრდული პროექტების კოორდინატორი 2-წლიანი გამოცდილებით. ვეხმარები საგანმანათლებლო და ეკოლოგიურ ინიციატივებს ციფრული კამპანიების დაგეგმვასა და გუნდების მართვაში.';
+      document.getElementById('pfProjectTitle').value = '„მწვანე კამპუსი“ — სტუდენტური გადამუშავების პლატფორმა';
+      document.getElementById('pfCaseProblem').value = 'უნივერსიტეტის კამპუსში არ არსებობდა ქაღალდისა და პლასტმასის სეპარაციის სისტემა. ჩემი როლი იყო გუნდის ლიდერობა, პარტნიორების მოძიება და საინფორმაციო კამპანიის დიზაინი.';
+      document.getElementById('pfCaseOutcome').value = 'გამოყენებული ინსტრუმენტები: Figma, Notion, Instagram Ads. შედეგი: 3 თვეში ჩაერთო 620 სტუდენტი და შეგროვდა 450 კგ გადამუშავებადი მასალა.';
+      document.getElementById('pfSkills').value = 'პროექტების მართვა, UI/UX პროტოტიპირება, საჯარო გამოსვლები, გუნდური მუშაობა, ინგლისური (C1)';
+      document.getElementById('pfContact').value = 'mariam.kvaratskhelia@example.ge • linkedin.com/in/mariam-k';
+      showToast('ნიმუში შეივსო! დააჭირე „AI-ით გენერაცია“-ს ✨');
+    }
+
+    async function generateAiPortfolio() {
+      const name = document.getElementById('pfFullName').value.trim() || 'ანა ბერიძე';
+      const role = document.getElementById('pfRole').value.trim() || 'ახალგაზრდა პროფესიონალი';
+      const bio = document.getElementById('pfBio').value.trim();
+      const projTitle = document.getElementById('pfProjectTitle').value.trim();
+      const projProblem = document.getElementById('pfCaseProblem').value.trim();
+      const projOutcome = document.getElementById('pfCaseOutcome').value.trim();
+      const skills = document.getElementById('pfSkills').value.trim();
+      const contact = document.getElementById('pfContact').value.trim() || 'contact@karibche.ge';
+
+      const loadingEl = document.getElementById('portfolioAiLoading');
+      const outputEl = document.getElementById('portfolioOutputContent');
+
+      loadingEl.classList.remove('hidden');
+      outputEl.classList.add('opacity-40');
+
+      const prompt = `შენ ხარ პროფესიონალი კარიერული მრჩეველი. სტუდენტის მონაცემებზე დაყრდნობით დახვეწე და პროფესიულად ჩამოაყალიბე ქართულ ენაზე:
+სახელი: ${name}
+სპეციალიზაცია: ${role}
+ბიო: ${bio}
+პროექტი: ${projTitle}
+პრობლემა და როლი: ${projProblem}
+შედეგები: ${projOutcome}
+უნარები: ${skills}
+
+დააბრუნე მხოლოდ JSON ფორმატში ველებით: refinedBio, refinedProblem, refinedOutcome.`;
+
+      try {
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const response = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              responseMimeType: "application/json",
+              responseSchema: {
+                type: "OBJECT",
+                properties: {
+                  refinedBio: { type: "STRING" },
+                  refinedProblem: { type: "STRING" },
+                  refinedOutcome: { type: "STRING" }
+                }
+              }
+            }
+          })
+        });
+
+        if (!response.ok) throw new Error('API fallback');
+        const data = await response.json();
+        const parsed = JSON.parse(data.candidates[0].content.parts[0].text);
+
+        applyGeneratedPortfolio({
+          name,
+          role,
+          bio: parsed.refinedBio || bio,
+          projTitle: projTitle || 'გამორჩეული სტუდენტური პროექტი',
+          projProblem: parsed.refinedProblem || projProblem,
+          projOutcome: parsed.refinedOutcome || projOutcome,
+          skills,
+          contact
+        });
+      } catch (e) {
+        applyGeneratedPortfolio({
+          name,
+          role,
+          bio: bio
+            ? `${bio} ორიენტირებული ვარ პრაქტიკულ შედეგებზე, გუნდურ თანამშრომლობასა და მუდმივ პროფესიულ განვითარებაზე.`
+            : `${role} — მოტივირებული ახალგაზრდა პროფესიონალი, რომელიც ქმნის ღირებულ პროექტებს და წყვეტს რეალურ გამოწვევებს თანამედროვე მეთოდებით.`,
+          projTitle: projTitle || 'ინოვაციური სტუდენტური ინიციატივა',
+          projProblem: projProblem
+            ? `პრობლემა და მიდგომა: ${projProblem}`
+            : 'პრობლემა და მიდგომა: იდენტიფიცირდა სამიზნე აუდიტორიის საჭიროება და დაიგეგმა სტრუქტურირებული სამოქმედო გეგმა.',
+          projOutcome: projOutcome
+            ? `გაზომვადი შედეგი: ${projOutcome}`
+            : 'გაზომვადი შედეგი: პროექტი წარმატებით განხორციელდა დადასტურებული სერტიფიკატებითა და მაღალი ჩართულობით.',
+          skills,
+          contact
+        });
+      } finally {
+        loadingEl.classList.add('hidden');
+        outputEl.classList.remove('opacity-40');
+        showToast('AI პორტფოლიო და CV წარმატებით დაგენერირდა! ✨');
+      }
+    }
+
+    function applyGeneratedPortfolio(data) {
+      document.getElementById('outName').textContent = data.name;
+      document.getElementById('outRole').textContent = data.role;
+      document.getElementById('outBio').textContent = data.bio;
+      document.getElementById('outProjTitle').textContent = data.projTitle;
+      document.getElementById('outProjProblem').textContent = data.projProblem;
+      document.getElementById('outProjOutcome').textContent = data.projOutcome;
+      document.getElementById('outContact').textContent = `კონტაქტი: ${data.contact}`;
+
+      const skillsList = data.skills
+        ? data.skills.split(',').map(s => s.trim()).filter(Boolean)
+        : ['პროექტების მართვა', 'კომუნიკაცია', 'ანალიტიკური აზროვნება', 'გუნდური მუშაობა'];
+
+      document.getElementById('outSkillsContainer').innerHTML = skillsList.map((skill, idx) => `
+        <span class="px-3 py-1 rounded-xl text-xs font-extrabold border ${
+          idx % 2 === 0
+            ? 'bg-brandBlue-50 border-brandBlue-200 text-brandBlue-700'
+            : 'bg-brandPink-50 border-brandPink-200 text-brandPink-700'
+        }">${skill}</span>
+      `).join('');
+
+      renderArchiveProofsInPortfolio();
+    }
+
+    function copyPortfolioText() {
+      const text = [
+        document.getElementById('outName').textContent,
+        document.getElementById('outRole').textContent,
+        '',
+        'მოკლე ბიო:',
+        document.getElementById('outBio').textContent,
+        '',
+        'ქეის-სტადი:',
+        document.getElementById('outProjTitle').textContent,
+        document.getElementById('outProjProblem').textContent,
+        document.getElementById('outProjOutcome').textContent,
+        '',
+        document.getElementById('outContact').textContent
+      ].join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('პორტფოლიოს ტექსტი დაკოპირდა!');
+    }
+
+    // 9. MODALS & TOASTS
+    function openPremiumModal() {
+      document.getElementById('premiumModal').classList.remove('hidden');
+    }
+
+    function closePremiumModal() {
+      document.getElementById('premiumModal').classList.add('hidden');
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-xl border-2 border-brandPink-400 flex items-center gap-2 transition-all transform translate-y-0';
+      toast.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-brandPink-500"></span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    window.onload = function() {
+      renderCategories();
+      renderArchive();
+    };
+  </script>
+</body>
+</html>
